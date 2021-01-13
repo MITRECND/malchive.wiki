@@ -1085,6 +1085,48 @@ cat 1.bin | malutil-rotate - -r 5 -o 5 -s 14 | hexdump -Cv
 ```
 <p align='right'><a href="https://github.com/mitrecnd/malchive/wiki/Utilities/#Utilities">Top</a></p>
 
+## SSL_CERT
+
+Script that simply retrieves hashes of SSL certificates captured using a range of IP, domain, and port combinations.
+
+### Help
+```
+usage: malutil-ssl_cert [-h] [-i [IPADDRESS [IPADDRESS ...]]]
+                        [-d [DOMAIN [DOMAIN ...]]] [-p [PORT [PORT ...]]]
+                        [--timeout [TIMEOUT]] [-v]
+
+Retrieve hashes of SSL certificates.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -i [IPADDRESS [IPADDRESS ...]], --ipaddress [IPADDRESS [IPADDRESS ...]]
+                        One or more IP addresses to scan. To provide a range,
+                        use CIDR notation.
+  -d [DOMAIN [DOMAIN ...]], --domain [DOMAIN [DOMAIN ...]]
+                        One or more domains to scan.
+  -p [PORT [PORT ...]], --port [PORT [PORT ...]]
+                        Range of ports to test per host. May be specified as a
+                        series of integers (80 443 8080), a range (80-9000),
+                        or both.
+  --timeout [TIMEOUT]   How long (in seconds) to wait before timeout for each
+                        connection attempt. Defaults to five seconds.
+  -v, --verbose         Output additional information when processing (mostly
+                        for debugging purposes).
+```
+
+### Example Use
+```
+malutil-ssl_cert -d www.google.com -p 443
+{
+    "Query": "142.250.73.228:443",
+    "MD5": "739a6e20e74f483bbb7cb8cde98b4b83",
+    "SHA1": "3c887e5977a755553a65a8e17d65d558f06b7749",
+    "SHA256": "629a3b4235babb012462c81a7b8e6b8ecd403dd014598a6f557f892612fc7957"
+}
+```
+
+<p align='right'><a href="https://github.com/mitrecnd/malchive/wiki/Utilities/#Utilities">Top</a></p>
+
 ## SUB
 Simple script for subtraction of byte values using commonly observed techniques in malware.
 ### Help
@@ -1148,48 +1190,6 @@ Specify the size and offset of the data to target...
 cat 1.bin | malutil-sub - 0xaf -sn -sk -s 14 -o 5| hexdump -Cv
 00000000  74 68 69 73 20 69 73 20  61 20 74 65 73 74        |this is a test|
 ```
-<p align='right'><a href="https://github.com/mitrecnd/malchive/wiki/Utilities/#Utilities">Top</a></p>
-
-## SSL_CERT
-
-Script that simply retrieves hashes of SSL certificates captured using a range of IP, domain, and port combinations.
-
-### Help
-```
-usage: malutil-ssl_cert [-h] [-i [IPADDRESS [IPADDRESS ...]]]
-                        [-d [DOMAIN [DOMAIN ...]]] [-p [PORT [PORT ...]]]
-                        [--timeout [TIMEOUT]] [-v]
-
-Retrieve hashes of SSL certificates.
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -i [IPADDRESS [IPADDRESS ...]], --ipaddress [IPADDRESS [IPADDRESS ...]]
-                        One or more IP addresses to scan. To provide a range,
-                        use CIDR notation.
-  -d [DOMAIN [DOMAIN ...]], --domain [DOMAIN [DOMAIN ...]]
-                        One or more domains to scan.
-  -p [PORT [PORT ...]], --port [PORT [PORT ...]]
-                        Range of ports to test per host. May be specified as a
-                        series of integers (80 443 8080), a range (80-9000),
-                        or both.
-  --timeout [TIMEOUT]   How long (in seconds) to wait before timeout for each
-                        connection attempt. Defaults to five seconds.
-  -v, --verbose         Output additional information when processing (mostly
-                        for debugging purposes).
-```
-
-### Example Use
-```
-malutil-ssl_cert -d www.google.com -p 443
-{
-    "Query": "142.250.73.228:443",
-    "MD5": "739a6e20e74f483bbb7cb8cde98b4b83",
-    "SHA1": "3c887e5977a755553a65a8e17d65d558f06b7749",
-    "SHA256": "629a3b4235babb012462c81a7b8e6b8ecd403dd014598a6f557f892612fc7957"
-}
-```
-
 <p align='right'><a href="https://github.com/mitrecnd/malchive/wiki/Utilities/#Utilities">Top</a></p>
 
 ## SUPERSTRINGS
