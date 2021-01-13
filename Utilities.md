@@ -21,8 +21,8 @@ List of small utilities that may be run standalone to assist with static binary 
 * [PERESOURCES](https://github.com/mitrecnd/malchive/wiki/Utilities#PERESOURCES) - Display embedded PE resources and optionally dump them to disk. Entries with '-' are unlabeled.
 * [PETIMESTAMP](https://github.com/mitrecnd/malchive/wiki/Utilities#PETIMESTAMP) - Take a series of provided files and print the extracted PE timestamps, alongside other information like the filename and MD5.
 * [ROTATE](https://github.com/mitrecnd/malchive/wiki/Utilities#ROTATE) - Script for bitwise rotation of byte values.
-* [SUB](https://github.com/mitrecnd/malchive/wiki/Utilities#SUB) - Script for subtraction of byte values using commonly observed techniques in malware.
 * [SSL_CERT](https://github.com/mitrecnd/malchive/wiki/Utilities#SSL_CERT) - Script that can scan for, and retrieve, a list of SSL certificates hashes.
+* [SUB](https://github.com/mitrecnd/malchive/wiki/Utilities#SUB) - Script for subtraction of byte values using commonly observed techniques in malware.
 * [SUPERSTRINGS](https://github.com/mitrecnd/malchive/wiki/Utilities#SUPERSTRINGS) - Module for enhanced strings enumeration. Aims to provide users with access to ascii, wide, and stack strings observed in a binary.
 * [VTINSPECT](https://github.com/mitrecnd/malchive/wiki/Utilities#VTINSPECT) - Search and retrieve data from VirusTotal database using private API feature set.
 * [XOR](https://github.com/mitrecnd/malchive/wiki/Utilities#XOR) - Apply commonly observed instances of xor encoding to a supplied buffer and return the result.
