@@ -717,7 +717,7 @@ malutil-gensig -f block1.bin block2.bin -g bdiff -r my_shellcode
 Generating a bdiff signature from a code block inside a PE and writing it to disk.
 
 ```
-malutil-gensig -f myfile.exe_ -s 0x10001D64 0x100040D7 -e 0x10001D9C 0x10004112 -g bdiff -va -r bad_stuff -w
+malutil-gensig -f myfile.exe_ myfile2.exe_ -s 0x10001D64 0x100040D7 -e 0x10001D9C 0x10004112 -g bdiff -va -r bad_stuff -w
 ```
 <p align='right'><a href="https://github.com/mitrecnd/malchive/wiki/Utilities/#Utilities">Top</a></p>
 
