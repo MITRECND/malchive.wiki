@@ -1,6 +1,6 @@
 # Decoders
 
-These are decoders that are meant to automate the exposure of various IoCs malware conceals. This information is useful for network defenders and intel analysts. There are many frameworks out there designed to accommodate this process. Some are standalone file processors, like MWCP or Viper. Others combine YARA signatures with a collection of decoders to recursively scan files such as, Stoq, the File Scanning Framework or LaikaBOSS. 
+These decoders are meant to automate the exposure of various IoCs malware conceals. This information is useful for network defenders and intel analysts. There are many frameworks out there designed to accommodate this process. Some are standalone file processors, like MWCP or Viper. Others combine YARA signatures with a collection of decoders to recursively scan files such as, Stoq, the File Scanning Framework or LaikaBOSS. 
 
 In order to ensure portability between frameworks, reversers are encouraged to develop their decoders as importable modules in Python where instance variables contain the IoCs of interest. These modules should also have a standalone component as well.
 The advantages of this design philosophy are as follows:
