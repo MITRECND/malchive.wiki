@@ -1,6 +1,6 @@
 # Active Discovery
 
-Through a detailed analysis of a malware families protocol, we may be able to exploit this knowledge by scanning endpoints to see if they are serving as controllers for a given malware family. Certain malware families may lend themselves more toward this initiative than others. Ones that do allow us to gain more intelligence not only on active controllers, but other stages that may be part of a broader attack chain.
+Through a detailed analysis of a malware family's protocol, we may be able to exploit this knowledge by scanning endpoints to see if they are serving as controllers for a given malware family. Certain malware families may lend themselves more toward this initiative than others. Ones that do allow us to gain more intelligence not only on active controllers, but other stages that may be part of a broader attack chain.
 
 [Templates](https://github.com/mitrecnd/malchive/blob/main/malchive/extras/active_discovery_template.py) have been developed for the creation of active discovery scripts. 
 
