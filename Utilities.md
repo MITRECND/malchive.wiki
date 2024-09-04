@@ -1245,11 +1245,12 @@ Script that simply retrieves hashes of SSL certificates captured using a range o
 ```
 usage: malutil-ssl_cert [-h] [-i [IPADDRESS [IPADDRESS ...]]]
                         [-d [DOMAIN [DOMAIN ...]]] [-p [PORT [PORT ...]]]
-                        [--timeout [TIMEOUT]] [-v]
+                        [--timeout [TIMEOUT]] [--sni-host [SNI_HOST]] [-w]
+                        [-t TARGET_DIRECTORY] [-v]
 
 Retrieve hashes of SSL certificates.
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
   -i [IPADDRESS [IPADDRESS ...]], --ipaddress [IPADDRESS [IPADDRESS ...]]
                         One or more IP addresses to scan. To provide a range,
@@ -1262,18 +1263,30 @@ optional arguments:
                         or both.
   --timeout [TIMEOUT]   How long (in seconds) to wait before timeout for each
                         connection attempt. Defaults to five seconds.
+  --sni-host [SNI_HOST]
+                        Apply the given domain as an SNI parameter for all
+                        domain related requests (when given). The provided
+                        domain is used when initiating a TLS/SSL handshake.
+                        This is required for some providers hosting multiple
+                        TLS enabled IPs off a single domain.
+  -w, --write
+                        Write retrieved DER to disk using [MD5.der] as the filename.
+  -t TARGET_DIRECTORY, --target-directory TARGET_DIRECTORY
+                        Target directory to write files. Defaults to executing
+                        directory.
   -v, --verbose         Output additional information when processing (mostly
                         for debugging purposes).
 ```
 
 ### Example Use
 ```
-malutil-ssl_cert -d www.google.com -p 443
+malutil-ssl_cert -d www.google.com -p 443 --sni-host google.com
 {
-    "Query": "142.250.73.228:443",
-    "MD5": "739a6e20e74f483bbb7cb8cde98b4b83",
-    "SHA1": "3c887e5977a755553a65a8e17d65d558f06b7749",
-    "SHA256": "629a3b4235babb012462c81a7b8e6b8ecd403dd014598a6f557f892612fc7957"
+    "Cert Sha256": "065e3b66390a5d3c7ce51f27342242606453b3d98e4d4e97f5b708b59d190a0a",
+    "Details: {
+        "Query": "64.233.180.104:443",
+        "SNI": "google.com"
+    }
 }
 ```
 
